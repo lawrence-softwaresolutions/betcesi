@@ -1,0 +1,449 @@
+/* ============================================================
+   BETCESI - EXTERNAL STYLESHEET
+   Responsive for Android, Tablet and Computer
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    padding-top: 65px;
+    background: #f4f6f9;
+    color: #222;
+    line-height: 1.6;
+}
+
+.container {
+    width: 100%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 16px;
+}
+
+/* ---------- NAVBAR ---------- */
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 65px;
+    background: #0a3d2e;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+.nav-container {
+    height: 65px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 20px;
+    line-height: 1.1;
+}
+
+.logo span {
+    display: block;
+    font-size: 10px;
+    font-weight: 400;
+    color: #fbbf24;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.nav-links a.active,
+.nav-links a:hover {
+    color: #fbbf24;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* ---------- HERO / HEADER ---------- */
+.hero {
+    background: linear-gradient(135deg, #0a3d2e 0%, #14532d 60%, #f59e0b 130%);
+    color: #fff;
+    text-align: center;
+    padding: 50px 16px;
+}
+
+.hero h1 {
+    font-size: 32px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 16px;
+    max-width: 650px;
+    margin: 0 auto 22px;
+    color: #e5e7eb;
+}
+
+.badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn {
+    display: inline-block;
+    padding: 13px 26px;
+    background: #f59e0b;
+    color: #fff;
+    text-decoration: none;
+    border: none;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 15px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.btn-green { background: #16a34a; }
+.btn-white { background: #fff; color: #0a3d2e; }
+.btn-whatsapp { background: #25D366; width: 100%; text-align: center; }
+.btn-email { background: #0a7cff; width: 100%; text-align: center; }
+.btn-call { background: #0a3d2e; width: 100%; text-align: center; }
+
+/* ---------- SECTIONS ---------- */
+section {
+    padding: 40px 0;
+}
+
+section h2 {
+    text-align: center;
+    color: #0a3d2e;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.section-note {
+    text-align: center;
+    color: #6b7280;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+/* ---------- CARDS ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: #fff;
+    padding: 24px 18px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+}
+
+.card i {
+    font-size: 38px;
+    color: #f59e0b;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    color: #0a3d2e;
+    margin-bottom: 8px;
+    font-size: 17px;
+}
+
+.card p {
+    font-size: 14px;
+    color: #555;
+}
+
+/* ---------- TEXT BOX ---------- */
+.panel {
+    background: #fff;
+    padding: 24px;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    margin-bottom: 18px;
+}
+
+.panel h3 {
+    color: #0a3d2e;
+    margin-bottom: 12px;
+}
+
+.panel ul {
+    padding-left: 20px;
+}
+
+.panel li {
+    margin-bottom: 12px;
+    font-size: 15px;
+}
+
+/* ---------- FORM ---------- */
+.field {
+    width: 100%;
+    padding: 14px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 10px;
+    margin-bottom: 12px;
+    font-size: 16px;
+    outline: none;
+}
+
+.field:focus { border-color: #16a34a; }
+textarea.field { height: 120px; resize: vertical; }
+
+/* ---------- CONTACT BUTTONS ---------- */
+.contact-grid {
+    display: grid;
+    gap: 12px;
+    max-width: 500px;
+    margin: auto;
+}
+
+/* ---------- FOOTER ---------- */
+footer {
+    background: #0a3d2e;
+    color: #fff;
+    text-align: center;
+    padding: 25px 16px;
+    font-size: 14px;
+}
+
+.float-whatsapp {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    width: 58px;
+    height: 58px;
+    background: #25D366;
+    color: #fff;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    z-index: 999;
+}
+
+/* ---------- ANDROID / MOBILE RESPONSIVE ---------- */
+@media (max-width: 768px) {
+
+    .menu-toggle { display: block; }
+
+    .nav-links {
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #0a3d2e;
+        flex-direction: column;
+        padding: 10px 0;
+        gap: 0;
+        display: none;
+    }
+
+    .nav-links.active { display: flex; }
+
+    .nav-links li { width: 100%; }
+
+    .nav-links a {
+        display: block;
+        padding: 14px 20px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .hero { padding: 40px 16px; }
+    .hero h1 { font-size: 26px; }
+    .hero p { font-size: 15px; }
+
+    .btn {
+        display: block;
+        width: 100%;
+        max-width: 320px;
+        margin: 8px auto;
+        text-align: center;
+    }
+
+    .cards { grid-template-columns: 1fr; }
+    section h2 { font-size: 23px; }
+}
+/* ============================================================
+   FINAL HEADER - LOGO IN FRONT OF BETCESI
+   Responsive: Android + Windows
+   ============================================================ */
+
+.hero {
+    padding: 45px 16px 50px;
+    text-align: center;
+}
+
+.header-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 10px;
+    flex-wrap: nowrap;
+}
+
+.header-title img {
+    width: 95px;
+    height: 95px;
+    border-radius: 50%;
+    object-fit: contain;
+    background: #ffffff;
+    border: 4px solid #f59e0b;
+    padding: 4px;
+    flex-shrink: 0;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: 54px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    line-height: 1;
+    color: #ffffff;
+}
+
+.header-subtitle {
+    font-size: 15px;
+    letter-spacing: 1px;
+    color: #fbbf24;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+/* ---------- WINDOWS / LAPTOP ---------- */
+@media (min-width: 769px) {
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+}
+
+/* ---------- ANDROID PHONE ---------- */
+@media (max-width: 768px) {
+
+    .hero {
+        padding: 35px 14px 40px;
+    }
+
+    .header-title {
+        gap: 12px;
+    }
+
+    .header-title img {
+        width: 68px;
+        height: 68px;
+        border-width: 3px;
+    }
+
+    .header-title h1 {
+        font-size: 38px;
+        letter-spacing: 2px;
+    }
+
+    .header-subtitle {
+        font-size: 11px;
+        line-height: 1.5;
+        padding: 0 5px;
+    }
+
+}
+
+/* ---------- SMALL ANDROID ---------- */
+@media (max-width: 380px) {
+
+    .header-title img {
+        width: 58px;
+        height: 58px;
+    }
+
+    .header-title h1 {
+        font-size: 32px;
+    }
+
+}
+/* Logo in Navbar */
+.logo { display:flex; align-items:center; gap:10px; }
+.logo img {
+    width:48px; height:48px; border-radius:50%;
+    object-fit:contain; background:#fff;
+    border:2px solid #f59e0b; padding:2px;
+}
+.logo-text span {
+    display:block; font-size:9px; color:#fbbf24; max-width:170px;
+}
+
+/* Logo in Header in front of BETCESI */
+.header-title {
+    display:flex; align-items:center; justify-content:center;
+    gap:18px; margin-bottom:10px;
+}
+.header-title img {
+    width:95px; height:95px; border-radius:50%;
+    object-fit:contain; background:#fff;
+    border:4px solid #f59e0b; padding:4px;
+    box-shadow:0 6px 20px rgba(0,0,0,0.35);
+}
+.header-title h1 {
+    margin:0; font-size:54px; font-weight:900; letter-spacing:3px;
+}
+.header-subtitle {
+    font-size:15px; color:#fbbf24; font-weight:700;
+    text-transform:uppercase; margin-bottom:20px;
+}
+.footer-logo {
+    width:80px; height:80px; border-radius:50%;
+    object-fit:contain; background:#fff; margin-bottom:10px;
+}
+
+/* Android */
+@media (max-width:768px) {
+    .header-title { gap:12px; }
+    .header-title img { width:68px; height:68px; }
+    .header-title h1 { font-size:38px; }
+    .header-subtitle { font-size:11px; }
+    .logo img { width:42px; height:42px; }
+}
