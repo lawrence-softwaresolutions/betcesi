@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    BETCESI - MAIN JAVASCRIPT
    ============================================================ */
 
@@ -20,22 +20,102 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Contact form -> opens WhatsApp automatically
-    var form = document.getElementById('contactForm');
+    function setStatus(el, msg, type) {
+        if (!el) return;
+        el.textContent = msg;
+        el.className = 'form-status ' + (type || '');
+    }
 
+    function openWhatsApp(name, message) {
+        var text = 'Hello BETCESI, my name is ' + name + '. ' + message;
+        var phone = '256703333191';
+        window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(text), '_blank');
+    }
+
+    // Contact form -> POST to backend, fallback to WhatsApp
+    var form = document.getElementById('contactForm');
     if (form) {
-        form.addEventListener('submit', function (e) {
+        form.addEventListener('submit', async function (e) {
             e.preventDefault();
 
             var name = document.getElementById('cName').value.trim();
             var message = document.getElementById('cMessage').value.trim();
+            var emailEl = document.getElementById('cEmail');
+            var phoneEl = document.getElementById('cPhone');
+            var email = emailEl ? emailEl.value.trim() : '';
+            var phone = phoneEl ? phoneEl.value.trim() : '';
+            var statusEl = document.getElementById('formStatus');
+            var submitBtn = form.querySelector('button[type="submit"]');
 
-            var text = 'Hello BETCESI, my name is ' + name + '. ' + message;
+            if (!name || !message) {
+                setStatus(statusEl, 'Please enter your name and message.', 'error');
+                return;
+            }
 
-            // CHANGE THIS NUMBER to your WhatsApp number
-            var phone = '256703333191';
+            setStatus(statusEl, 'Sending your message...', 'pending');
+            if (submitBtn) submitBtn.disabled = true;
 
-            window.open('https://wa.me/' + phone + '?text=' + encodeURIComponent(text), '_blank');
+            try {
+                var res = await fetch('/api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name: name, message: message, email: email, phone: phone })
+                });
+                var data = await res.json().catch(function () { return {}; });
+                if (!res.ok || !data.ok) {
+                    throw new Error(data.error || 'Request failed');
+                }
+                setStatus(statusEl, data.message || 'Thank you! Your message has been received.', 'success');
+                form.reset();
+            } catch (err) {
+                // Fallback: open WhatsApp if backend is not reachable (e.g. opened as static file)
+                setStatus(statusEl, 'Could not reach the server. Opening WhatsApp instead...', 'error');
+                openWhatsApp(name, message);
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        });
+    }
+
+    // Donate interest form -> POST to backend
+    var donateForm = document.getElementById('donateForm');
+    if (donateForm) {
+        donateForm.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            var name = document.getElementById('dName').value.trim();
+            var contact = document.getElementById('dContact').value.trim();
+            var pledge = document.getElementById('dPledge').value.trim();
+            var statusEl = document.getElementById('donateStatus');
+            var submitBtn = donateForm.querySelector('button[type="submit"]');
+
+            if (!name || !contact) {
+                setStatus(statusEl, 'Please enter your name and contact details.', 'error');
+                return;
+            }
+
+            setStatus(statusEl, 'Sending...', 'pending');
+            if (submitBtn) submitBtn.disabled = true;
+
+            try {
+                var res = await fetch('/api/donate-interest', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name: name, contact: contact, pledge: pledge })
+                });
+                var data = await res.json().catch(function () { return {}; });
+                if (!res.ok || !data.ok) {
+                    throw new Error(data.error || 'Request failed');
+                }
+                setStatus(statusEl, data.message || 'Thank you! We will reach out to you.', 'success');
+                donateForm.reset();
+            } catch (err) {
+                // Fallback to WhatsApp
+                var text = 'Hello BETCESI, my name is ' + name + '. I would like to support. Contact: ' + contact + (pledge ? '. ' + pledge : '');
+                window.open('https://wa.me/256703333191?text=' + encodeURIComponent(text), '_blank');
+                setStatus(statusEl, 'Could not reach the server. Opening WhatsApp instead...', 'error');
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+            }
         });
     }
 });
