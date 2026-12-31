@@ -87,10 +87,26 @@ nav {
 
 /* ---------- HERO / HEADER ---------- */
 .hero {
-    background: linear-gradient(135deg, #0a3d2e 0%, #14532d 60%, #f59e0b 130%);
+    background:
+        radial-gradient(ellipse 60% 50% at 85% 20%, rgba(251, 191, 36, 0.28), transparent 60%),
+        radial-gradient(ellipse 50% 60% at 10% 80%, rgba(22, 163, 74, 0.25), transparent 60%),
+        linear-gradient(135deg, #072f22 0%, #0a3d2e 35%, #14532d 70%, #1a5c3a 100%);
     color: #fff;
     text-align: center;
-    padding: 50px 16px;
+    padding: 56px 16px 60px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 48px;
+    background: #f4f6f9;
+    clip-path: ellipse(55% 100% at 50% 100%);
 }
 
 .hero h1 {
@@ -101,26 +117,32 @@ nav {
 
 .hero p {
     font-size: 16px;
-    max-width: 650px;
+    max-width: 680px;
     margin: 0 auto 22px;
-    color: #e5e7eb;
+    color: #e8efe9;
 }
 
 .badge {
     display: inline-block;
-    background: rgba(255,255,255,0.15);
-    padding: 6px 14px;
-    border-radius: 20px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 7px 16px;
+    border-radius: 30px;
     font-size: 12px;
-    margin-bottom: 15px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    margin-bottom: 16px;
+    backdrop-filter: blur(4px);
 }
+
+.badge i { color: #fbbf24; margin-right: 6px; }
 
 /* ---------- BUTTONS ---------- */
 .btn {
     display: inline-block;
-    padding: 13px 26px;
+    padding: 13px 28px;
     background: #f59e0b;
-    color: #fff;
+    color: #1a2e1a;
     text-decoration: none;
     border: none;
     border-radius: 30px;
@@ -128,13 +150,24 @@ nav {
     font-size: 15px;
     cursor: pointer;
     margin: 5px;
+    transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
 }
 
-.btn-green { background: #16a34a; }
-.btn-white { background: #fff; color: #0a3d2e; }
-.btn-whatsapp { background: #25D366; width: 100%; text-align: center; }
-.btn-email { background: #0a7cff; width: 100%; text-align: center; }
-.btn-call { background: #0a3d2e; width: 100%; text-align: center; }
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+    box-shadow: 0 8px 22px rgba(245, 158, 11, 0.34);
+}
+
+.btn-green { background: #16a34a; color: #fff; box-shadow: 0 4px 14px rgba(22, 163, 74, 0.25); }
+.btn-green:hover { box-shadow: 0 8px 22px rgba(22, 163, 74, 0.32); }
+.btn-white { background: #fff; color: #0a3d2e; box-shadow: 0 4px 14px rgba(0,0,0,0.10); }
+.btn-outline { background: transparent; color: #0a3d2e; border: 2px solid #0a3d2e; box-shadow: none; }
+.btn-outline:hover { background: #0a3d2e; color: #fff; box-shadow: none; }
+.btn-whatsapp { background: #25D366; color: #fff; width: 100%; text-align: center; box-shadow: none; }
+.btn-email { background: #0a7cff; color: #fff; width: 100%; text-align: center; box-shadow: none; }
+.btn-call { background: #0a3d2e; color: #fff; width: 100%; text-align: center; box-shadow: none; }
 
 /* ---------- SECTIONS ---------- */
 section {
@@ -256,6 +289,209 @@ footer {
     text-decoration: none;
     box-shadow: 0 5px 15px rgba(0,0,0,0.3);
     z-index: 999;
+}
+
+/* ---------- EYEBROW LABEL ---------- */
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #16a34a;
+    margin-bottom: 10px;
+}
+.eyebrow i { font-size: 13px; }
+.eyebrow-gold { color: #b45309; }
+
+/* ---------- MISSION BAND ---------- */
+.mission-band {
+    background: #ffffff;
+    padding: 50px 0;
+    border-bottom: 1px solid #e8ece8;
+}
+.mission-band-inner {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 36px;
+    align-items: center;
+}
+.mission-band-text h2 {
+    text-align: left;
+    font-size: 30px;
+    line-height: 1.25;
+    margin-bottom: 14px;
+    color: #0a3d2e;
+}
+.mission-band-text p {
+    color: #4b5b52;
+    font-size: 16px;
+    margin-bottom: 18px;
+    max-width: 640px;
+}
+.mission-band-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.stat {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    background: #f4f8f5;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1px solid #e6efe8;
+}
+.stat > i {
+    font-size: 22px;
+    color: #16a34a;
+    background: #eaf7ee;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.stat strong {
+    display: block;
+    color: #0a3d2e;
+    font-size: 15px;
+    margin-bottom: 2px;
+}
+.stat span {
+    color: #5b6b62;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+/* ---------- BRONCURE / NATURAL HEALTH SECTION ---------- */
+.broncure-section {
+    padding: 56px 0;
+    background: linear-gradient(180deg, #f7faf7 0%, #eef6f0 100%);
+}
+.broncure-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 40px;
+    align-items: center;
+}
+.broncure-media {
+    position: relative;
+}
+.broncure-media img {
+    width: 100%;
+    display: block;
+    border-radius: 20px;
+    box-shadow: 0 18px 40px rgba(10, 61, 46, 0.18);
+    border: 6px solid #fff;
+}
+.broncure-tag {
+    position: absolute;
+    left: 18px;
+    bottom: 18px;
+    background: #0a3d2e;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+}
+.broncure-tag i { color: #86efac; margin-right: 6px; }
+.broncure-content h2 {
+    text-align: left;
+    font-size: 32px;
+    margin-bottom: 12px;
+    color: #0a3d2e;
+}
+.broncure-lead {
+    color: #44554c;
+    font-size: 16px;
+    margin-bottom: 20px;
+    line-height: 1.75;
+}
+.broncure-points {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.broncure-points li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    color: #44554c;
+    font-size: 15px;
+    line-height: 1.6;
+}
+.broncure-points li > i {
+    color: #16a34a;
+    font-size: 18px;
+    margin-top: 3px;
+    width: 22px;
+    text-align: center;
+    flex-shrink: 0;
+}
+.broncure-actions { margin-bottom: 16px; }
+.broncure-note {
+    font-size: 12px;
+    color: #6b7280;
+    line-height: 1.6;
+}
+.broncure-note i { margin-right: 6px; color: #9ca3af; }
+
+/* ---------- CTA BAND ---------- */
+.cta-band {
+    background: linear-gradient(135deg, #0a3d2e 0%, #14532d 100%);
+    color: #fff;
+    padding: 56px 0;
+}
+.cta-band h2 { color: #fff; }
+.cta-band .section-note { color: #d7e7dc; max-width: 680px; margin-left: auto; margin-right: auto; }
+.cta-band .eyebrow { color: #fbbf24; }
+
+/* ---------- FOOTER IMPROVED ---------- */
+.footer-inner {
+    max-width: 720px;
+    margin: 0 auto;
+}
+.footer-brand {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+.footer-tagline {
+    color: #fbbf24;
+    font-size: 13px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+.footer-contact {
+    color: #d6e5dc;
+    font-size: 13px;
+    margin: 3px 0;
+}
+.footer-contact a { color: #d6e5dc; text-decoration: none; }
+.footer-contact a:hover { color: #fbbf24; }
+.footer-copy {
+    margin-top: 14px;
+    font-size: 12px;
+    color: #9fb5a8;
+}
+
+/* ---------- SOFT CARD HOVER ---------- */
+.card {
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.10);
 }
 
 /* ---------- ANDROID / MOBILE RESPONSIVE ---------- */
@@ -451,3 +687,26 @@ footer {
 .form-status.error { color: #dc2626; }
 .form-status.pending { color: #6b7280; }
 button[disabled] { opacity: 0.7; cursor: not-allowed; }
+/* mission & broncure responsive */
+@media (max-width: 900px) {
+    .mission-band-inner { grid-template-columns: 1fr; gap: 26px; }
+    .mission-band-text h2 { text-align: center; font-size: 26px; }
+    .mission-band-text { text-align: center; }
+    .mission-band-text p { margin-left: auto; margin-right: auto; }
+    .eyebrow { justify-content: center; }
+    .broncure-grid { grid-template-columns: 1fr; gap: 26px; }
+    .broncure-content h2 { text-align: center; font-size: 28px; }
+    .broncure-content { text-align: center; }
+    .broncure-points li { text-align: left; }
+    .broncure-actions { text-align: center; }
+}
+@media (max-width: 768px) {
+    .mission-band { padding: 40px 0; }
+    .mission-band-text h2 { font-size: 23px; }
+    .broncure-section { padding: 40px 0; }
+    .broncure-content h2 { font-size: 24px; }
+    .broncure-lead { font-size: 15px; }
+    .stat { padding: 14px; }
+}
+.mission-panel h3 { color: #0a3d2e; font-size: 24px; margin-bottom: 10px; }
+.mission-panel p:last-child { color: #44554c; line-height: 1.8; font-size: 16px; }
