@@ -52,7 +52,7 @@ def contact():
         "ip": request.headers.get("X-Forwarded-For", request.remote_addr),
     }
     _save_message(entry)
-    return jsonify({"ok": True, "message": "Thank you! Your message has been received."})
+    return jsonify({"ok": True, "message": "Thank you for contacting BETCESI. We have received your message and we shall contact you soon."})
 
 
 @app.post("/api/donate-interest")
@@ -72,7 +72,7 @@ def donate_interest():
         "ip": request.headers.get("X-Forwarded-For", request.remote_addr),
     }
     _save_message(entry)
-    return jsonify({"ok": True, "message": "Thank you for your support! We will reach out to you."})
+    return jsonify({"ok": True, "message": "Thank you for contacting BETCESI. We have received your pledge and we shall contact you soon."})
 
 
 @app.get("/")
