@@ -65,12 +65,12 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (!res.ok || !data.ok) {
                     throw new Error(data.error || 'Request failed');
                 }
-                setStatus(statusEl, data.message || 'Thank you for contacting BETCESI. We have received your message and we shall contact you soon.', 'success');
+                setStatus(statusEl, data.message || 'Thank you for contacting Beyond Tomorrow Child Education Support Initiative (BETCESI). We have received your message and we shall contact you soon.', 'success');
                 form.reset();
             } catch (err) {
                 // Fallback: open WhatsApp if backend is not reachable (e.g. static hosting)
                 openWhatsApp(name, message);
-                setStatus(statusEl, 'Thank you for contacting BETCESI. WhatsApp has opened so we can receive your message. We shall contact you soon.', 'success');
+                setStatus(statusEl, 'Thank you for contacting Beyond Tomorrow Child Education Support Initiative (BETCESI). WhatsApp has opened so we can receive your message. We shall contact you soon.', 'success');
                 form.reset();
             } finally {
                 if (submitBtn) submitBtn.disabled = false;
@@ -107,13 +107,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 if (!res.ok || !data.ok) {
                     throw new Error(data.error || 'Request failed');
                 }
-                setStatus(statusEl, data.message || 'Thank you for contacting BETCESI. We have received your pledge and we shall contact you soon.', 'success');
+                setStatus(statusEl, data.message || 'Thank you for contacting Beyond Tomorrow Child Education Support Initiative (BETCESI). We have received your pledge and we shall contact you soon.', 'success');
                 donateForm.reset();
             } catch (err) {
                 // Fallback to WhatsApp
                 var text = 'Hello BETCESI, my name is ' + name + '. I would like to support. Contact: ' + contact + (pledge ? '. ' + pledge : '');
                 window.open('https://wa.me/256703333191?text=' + encodeURIComponent(text), '_blank');
-                setStatus(statusEl, 'Thank you for contacting BETCESI. WhatsApp has opened so we can receive your pledge. We shall contact you soon.', 'success');
+                setStatus(statusEl, 'Thank you for contacting Beyond Tomorrow Child Education Support Initiative (BETCESI). WhatsApp has opened so we can receive your pledge. We shall contact you soon.', 'success');
                 donateForm.reset();
             } finally {
                 if (submitBtn) submitBtn.disabled = false;
